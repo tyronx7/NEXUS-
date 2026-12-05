@@ -1,0 +1,10 @@
+{
+  "name": "nexus",
+  "version": "1.0.0",
+  "description": "NEXUS: app web (PWA) de hábitos, metas y enfoque diario con Supabase.",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve www -l 3000"
+  },
+  "license": "ISC"
+}
