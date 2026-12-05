@@ -1,0 +1,31 @@
+name: Deploy Supabase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Desplegar Edge Function send-recovery-email
+        run: supabase functions deploy send-recovery-email --project-ref ${{ secrets.SUPABASE_PROJECT_ID }}
+
+      # Activar cuando las migraciones vivan en supabase/migrations/:
+      # - name: Aplicar migraciones de base de datos
+      #   env:
+      #     SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      #   run: |
+      #     supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_ID }}
+      #     supabase db push
