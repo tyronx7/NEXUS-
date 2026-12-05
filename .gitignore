@@ -1,3 +1,5 @@
 ﻿node_modules/
 _backup_*/
 .DS_Store
+
+CLAUDE.md
